@@ -15,17 +15,21 @@ function kuyrugaEkle(yontem, yol, veri) {
   kuyrukYaz(liste);
 }
 
-async function kuyruguBosalt() {
-  const liste = kuyrukOku();
-  let gonderilen = 0;
-  while (liste.length > 0) {
-    const is = liste[0];
-    try {
-      await istekGonder(is.yontem, is.yol, is.veri);
-    } catch (e) {
-      console.warn("Kuyruk durdu:", e.message);
-      break;
-    }
+function kuyrukOku() {
+  const ham = localStorage.getItem("kuyruk");
+  if (!ham) return [];
+  try {
+    const liste = JSON.parse(ham);
+    if (!Array.isArray(liste)) throw new Error("kuyruk bir liste değil");
+    return liste;
+  } catch (e) {
+    localStorage.setItem("kuyruk-bozuk-" + Date.now(), ham);
+    localStorage.removeItem("kuyruk");
+    console.error("Kuyruk okunamadı, kenara alındı:", e.message);
+    return [];
+  }
+}
+
     liste.shift();
     kuyrukYaz(liste);
     gonderilen++;
