@@ -1,10 +1,9 @@
-// ayarlar.js — Uygulamanın ayarları (her öğrenci KENDİ değerlerini yazar)
 const AYAR = {
-  // Firebase konsolunda Realtime Database > Data sayfasının üstündeki adres.
-  // Sonunda / OLMAYACAK.
-  https://agprog-241903002-default-rtdb.europe-west1.firebasedatabase.app: "https://agprog-2401010-default-rtdb.europe-west1.firebasedatabase.app",
 
-  // Bölüm C1'de doldurulacak: Proje ayarları > Genel > Web API Anahtarı
+
+  https:agprog-241903002-default-rtdb.europe-west1.firebasedatabase.app: "https://agprog-2401010-default-rtdb.europe-west1.firebasedatabase.app",
+
+
   API_KEY: "",
 
   ZAMAN_ASIMI_MS: 4000,   // cevabı en fazla 4 saniye bekle
